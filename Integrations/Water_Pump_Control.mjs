@@ -1,4 +1,4 @@
-import { deviceEndpoints, binary } from "zigbee-herdsman-converters/lib/modernExtend";
+import { deviceEndpoints, binary, identify } from "zigbee-herdsman-converters/lib/modernExtend";
 
 // Constants
 const NUMBER_OF_PUMPS = 4;
@@ -51,5 +51,6 @@ export default {
     extend: [
         deviceEndpoints({ endpoints: endpointMapping }),
         ...endpointMappingNames.map(pumpState),
+        identify(), // Identify button with the option identify_timeout: the built-in LED blinks
     ],
 };

@@ -152,7 +152,7 @@ python -m esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 --before defa
 * Home Assistant (ZHA): Use the [Water_Pump_Control.py](./Integrations/Water_Pump_Control.py) quirk (quirks v2) in the Zigbee Home Automation integration. Copy the file into the custom quirks folder set with `custom_quirks_path` in the `zha` section of `configuration.yaml`, restart Home Assistant, and then pair the device. ZHA creates the four pump switches (`Pump 1` to `Pump 4`) by itself; the quirk only sets the device name. The quirk is not needed when the device is connected through Zigbee2MQTT.
 
 > [!NOTE]
-> The external converter is written for Zigbee2MQTT 2.12.1 or later and the quirk for Home Assistant 2026.7 or later. In Home Assistant the pumps are the switches `Pump 1` to `Pump 4`, whether the device is connected through ZHA or through Zigbee2MQTT. In the Zigbee2MQTT device page the same switches appear as `state_pump_1` to `state_pump_4`.
+> The external converter is written for Zigbee2MQTT 2.12.1 or later and the quirk for Home Assistant 2026.7 or later. In Home Assistant the pumps are the switches `Pump 1` to `Pump 4`, whether the device is connected through ZHA or through Zigbee2MQTT. In the Zigbee2MQTT device page the same switches appear as `state_pump_1` to `state_pump_4`, next to an `identify` button.
 
 ## Device Usage
 
@@ -160,7 +160,7 @@ python -m esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 --before defa
 
 * Water Pump Control: Once the device is connected to the Zigbee network, you can turn each pump on and off.
 
-* Identify: `Identify` from Home Assistant (ZHA) blinks the built-in LED for the requested time.
+* Identify: `Identify` from Zigbee2MQTT or Home Assistant blinks the built-in LED for the requested time.
 
 > [!NOTE]
 > The device enforces the following limits by itself.

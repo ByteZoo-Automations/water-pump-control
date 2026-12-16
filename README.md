@@ -11,7 +11,7 @@ The device is a single 3D-printed box with two circuit boards inside:
 * Carrier Board: A small custom circuit board that carries a Seeed Studio XIAO ESP32-C6 module, which runs the Zigbee radio and the firmware. The board takes 12 V from a standard barrel-jack power adapter, makes the 5 V the electronics need, and holds the protection parts: a main fuse, a self-resetting fuse for each pump line, a diode that guards against a reversed adapter, and a diode across every pump output that absorbs the spike a motor makes when it is switched off. Four JST-XH sockets on the board take the pump leads, for pumps of up to 1 A each and 4 A together.
 * Relay Module: A SunFounder 4-channel relay module, a common hobby-electronics part, whose contacts switch the 12 V to the pumps. It is wired to the carrier board with short solid-core jumpers and a six-wire ribbon cable.
 
-The box comes in a desk version and a wall-mount version. Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the box, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.1 and revision H of the circuit board. The design sources of the circuit board and the box and the source code of the firmware are not included.
+The box comes in a desk version and a wall-mount version. Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the box, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.2 and revision J of the circuit board. The design sources of the circuit board and the box and the source code of the firmware are not included.
 
 ## Features
 
@@ -23,7 +23,7 @@ In your smart home software the Water Pump Control appears as four switches, `Pu
 * Coordinator check: While a pump runs, the device checks every ten seconds that Zigbee2MQTT or Home Assistant is still answering. If nothing answers for a minute, all pumps are switched off, and the device reports their state again once the connection is back.
 * Safe start: The pumps are always off after a power outage; no pump state is remembered across a restart.
 
-An indicator LED and a button sit inside the box, on the XIAO ESP32-C6: the LED blinks until the device has joined a Zigbee network and whenever Home Assistant asks the device to identify itself, and the button pairs the device with a different network when you move it.
+An indicator LED and a button sit inside the box, on the XIAO ESP32-C6: the LED blinks until the device has joined a Zigbee network and whenever Zigbee2MQTT or Home Assistant asks the device to identify itself, and the button pairs the device with a different network when you move it.
 
 ## Benefits
 
